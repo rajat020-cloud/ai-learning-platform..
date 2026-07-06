@@ -13,6 +13,7 @@ export default function AuthProvider({ children }) {
 
     useEffect(() => {
         const unsubscribe = onAuthChange(async (firebaseUser) => {
+            setLoading(true);
             if (firebaseUser) {
                 // Sync user with backend
                 try {
@@ -31,9 +32,12 @@ export default function AuthProvider({ children }) {
 
                     if (response.ok) {
                         setUser(firebaseUser);
+                    } else {
+                        setUser(null);
                     }
                 } catch (error) {
                     console.error('Error syncing user:', error);
+                    setUser(null);
                 }
             } else {
                 setUser(null);
