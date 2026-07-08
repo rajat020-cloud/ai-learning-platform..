@@ -13,11 +13,16 @@ export default function AuthProvider({ children }) {
 
     useEffect(() => {
         const unsubscribe = onAuthChange(async (firebaseUser) => {
-            setLoading(true);
             if (firebaseUser) {
-                // Sync user with backend
+                // Set the user immediately — Firebase auth is the source of truth
+                setUser(firebaseUser);
+                setLoading(false);
+
+                // Sync user with backend (non-blocking, best-effort)
+                // This is for analytics/tracking only and should NOT
+                // gate the user's authenticated state
                 try {
-                    const response = await fetch('/api/user', {
+                    await fetch('/api/user', {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -29,20 +34,15 @@ export default function AuthProvider({ children }) {
                             photoURL: firebaseUser.photoURL || '',
                         }),
                     });
-
-                    if (response.ok) {
-                        setUser(firebaseUser);
-                    } else {
-                        setUser(null);
-                    }
                 } catch (error) {
-                    console.error('Error syncing user:', error);
-                    setUser(null);
+                    console.error('Error syncing user with backend:', error);
+                    // Do NOT reset user — Firebase auth succeeded,
+                    // backend sync failure should not log the user out
                 }
             } else {
                 setUser(null);
+                setLoading(false);
             }
-            setLoading(false);
         });
 
         return () => unsubscribe();

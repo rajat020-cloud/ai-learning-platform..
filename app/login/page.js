@@ -14,13 +14,31 @@ export default function LoginPage() {
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
     const router = useRouter();
-    const { user } = useAuth();
+    const { user, loading: authLoading } = useAuth();
 
     useEffect(() => {
-        if (user) {
+        if (!authLoading && user) {
             router.push('/learn');
         }
-    }, [user, router]);
+    }, [user, authLoading, router]);
+
+    // Show nothing while auth state is being determined
+    if (authLoading) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="loading text-4xl">🚀</div>
+            </div>
+        );
+    }
+
+    // If already authenticated, don't show login form
+    if (user) {
+        return (
+            <div className="min-h-screen flex items-center justify-center">
+                <div className="loading text-4xl">🚀</div>
+            </div>
+        );
+    }
 
     const handleEmailAuth = async (e) => {
         e.preventDefault();
