@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "local_4qjoahw1g",
+    "firebaseUid": "test_user_123",
+    "email": "test@example.com",
+    "displayName": "Test User",
+    "photoURL": "https://example.com/photo.jpg",
+    "createdAt": "2026-07-08T18:58:07.293Z",
+    "lastLogin": "2026-07-08T18:58:07.293Z"
+  },
+  {
+    "_id": "local_dt2eorcno",
+    "firebaseUid": "P2Bbfq8aHiSoRtcrMrOrHz8nb8r2",
+    "email": "rk@gmail.com",
+    "displayName": "",
+    "photoURL": "",
+    "createdAt": "2026-07-08T18:59:36.811Z",
+    "lastLogin": "2026-07-08T19:01:14.818Z"
+  }
+]

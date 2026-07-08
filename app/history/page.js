@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/components/AuthProvider';
 import Navbar from '@/components/Navbar';
+import ContentDisplay from '@/components/ContentDisplay';
 
 export default function HistoryPage() {
     const [history, setHistory] = useState([]);
@@ -117,35 +118,9 @@ export default function HistoryPage() {
                                             animate={{ opacity: 1, height: 'auto' }}
                                             exit={{ opacity: 0, height: 0 }}
                                             className="space-y-4 mt-4 pt-4 border-t border-white/10"
+                                            onClick={(e) => e.stopPropagation()}
                                         >
-                                            {/* Text Content */}
-                                            {item.content.text && (
-                                                <div>
-                                                    <h4 className="font-semibold mb-2 text-purple-300">📝 Explanation</h4>
-                                                    <p className="text-gray-300 text-sm leading-relaxed whitespace-pre-line">
-                                                        {item.content.text.substring(0, 300)}
-                                                        {item.content.text.length > 300 && '...'}
-                                                    </p>
-                                                </div>
-                                            )}
-
-                                            {/* Videos */}
-                                            {item.content.videos && item.content.videos.length > 0 && (
-                                                <div>
-                                                    <h4 className="font-semibold mb-2 text-purple-300">
-                                                        🎥 {item.content.videos.length} Video(s)
-                                                    </h4>
-                                                </div>
-                                            )}
-
-                                            {/* Images */}
-                                            {item.content.images && item.content.images.length > 0 && (
-                                                <div>
-                                                    <h4 className="font-semibold mb-2 text-purple-300">
-                                                        🖼️ {item.content.images.length} Visual Resource(s)
-                                                    </h4>
-                                                </div>
-                                            )}
+                                            <ContentDisplay content={item.content} loading={false} />
                                         </motion.div>
                                     )}
 

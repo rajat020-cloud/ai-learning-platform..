@@ -1,0 +1,38 @@
+[
+  {
+    "_id": "local_wxgx3d1wn",
+    "userId": "test_user_123",
+    "topic": "Photosynthesis",
+    "content": {
+      "text": "Photosynthesis is the process used by plants, algae and certain bacteria to harness energy from sunlight and turn it into chemical energy.",
+      "videos": [
+        "Photosynthesis Process ||| https://www.youtube.com/watch?v=sQK3Yr4Sc_k",
+        "Photosynthesis Animation ||| https://www.youtube.com/watch?v=UPBMG5EYydo"
+      ],
+      "images": [
+        "photosynthesis diagram",
+        "chloroplast structure"
+      ]
+    },
+    "createdAt": "2026-07-08T18:58:07.328Z"
+  },
+  {
+    "_id": "local_k3z35qy9o",
+    "userId": "P2Bbfq8aHiSoRtcrMrOrHz8nb8r2",
+    "topic": "DSA",
+    "content": {
+      "text": "DSA stands for Data Structures and Algorithms, and they are the fundamental building blocks of computer science and programming. Imagine you have a lot of items you need to organize and use effectively; Data Structures are like different types of containers or shelves you can use to store your data (like numbers, text, or objects) in a way that makes it easy to find, add, or remove items. Examples include simple lists (like a shopping list), trees (like a family tree), or graphs (like a social network). The choice of data structure heavily impacts how efficiently you can work with your data.\n\nAlgorithms, on the other hand, are like step-by-step recipes or a set of instructions you follow to solve a specific problem or perform a task using that organized data. For instance, an algorithm could be a set of steps to find the fastest route between two cities, sort a list of numbers from smallest to largest, or search for a specific item in a large database. The goal of an algorithm is to solve a problem correctly and, ideally, as quickly and efficiently as possible, especially when dealing with vast amounts of information.\n\nTogether, Data Structures and Algorithms are critical because they teach you how to think logically and systematically about problem-solving in computing. Mastering DSA allows you to write code that is not only correct but also performs well, using minimal computer resources (like time and memory). This is essential for building fast, reliable, and scalable software applications and is a core skill for any aspiring software developer or computer scientist.",
+      "videos": [
+        "Data Structures Explained for Beginners - How I Wish I was Taught ||| https://www.youtube.com/watch?v=O9v10jQkm5c",
+        "Introduction to Data Structure & Algorithms | Learn Coding ||| https://www.youtube.com/watch?v=-D5u5HJbISc",
+        "Why Every Dev Should Learn DSA ||| https://www.youtube.com/watch?v=Nx63LY1Sd28"
+      ],
+      "images": [
+        "Common data structures visualization",
+        "Sorting algorithms step-by-step animation",
+        "Data structures and algorithms cheat sheet infographic"
+      ]
+    },
+    "createdAt": "2026-07-08T19:00:56.649Z"
+  }
+]
